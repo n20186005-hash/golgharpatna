@@ -11,7 +11,8 @@ export type Block =
   | { t: 'note'; text: string }
   | { t: 'table'; head: string[]; rows: string[][] }
   | { t: 'links'; items: { label: string; path: string }[] }
-  | { t: 'map' };
+  | { t: 'map' }
+  | { t: 'patnaRoutes' };
 
 /** Away-from-repository source reference shown at the bottom of a page. */
 export type Source = { label: Record<Locale, string>; url: string };

@@ -1,0 +1,82 @@
+---
+import type { Locale } from '../content/guide-schema';
+import { urlFor } from '../lib/site';
+const { locale } = Astro.props as {locale:Locale};
+const t=(en:string,hi:string)=>locale==='hi'?hi:en;
+const nodes:[string,string,number,number][]=[
+  ['',t('Golghar','गोलघर'),120,69],
+  ['gandhi-sangrahalaya',t('Gandhi Sangrahalaya','गांधी संग्रहालय'),162,68],
+  ['gandhi-maidan',t('Gandhi Maidan','गांधी मैदान'),172,112],
+  ['patna-zoo',t('Patna Zoo','पटना चिड़ियाघर'),24,174],
+  ['eco-park',t('Eco Park','इको पार्क'),77,184],
+  ['buddha-smriti-park',t('Buddha Smriti Park','बुद्ध स्मृति पार्क'),143,162],
+  ['sabhyata-dwar',t('Sabhyata Dwar','सभ्यता द्वार'),198,47],
+  ['gandhi-ghat',t('Gandhi Ghat','गांधी घाट'),254,41],
+  ['science-centre',t('Shrikrishna Science Centre','श्रीकृष्ण विज्ञान केंद्र'),125,112],
+  ['bari-dargah',t('Bari Dargah','बड़ी दरगाह'),19,55],
+  ['chhoti-dargah',t('Chhoti Dargah','छोटी दरगाह'),53,55]
+];
+const start=t('Morning · 60–90 min. Check the gate notice for entry. Trace the two stairways from ground level.','सुबह · 60–90 मिनट। प्रवेश की सूचना फाटक पर देखें। ज़मीन से दोनों सीढ़ियों का घुमाव पहचानें।');
+const routes:[string,string,string,number[],string[],string][]=[
+ ['#8c4025',t('History on foot','पैदल इतिहास यात्रा'),t('3–4 h · For readers of history, from the granary to the rally ground.','3–4 घंटे · इतिहास के शौकीनों के लिए अनाज भंडार से सभा स्थल तक।'),[0,1,2],[start,
+ t('Walk 10–20 min via marked crossings. Late morning · 40–60 min. Ask which Gandhi exhibits are open before entering.','सड़क तय जगह से पार करें और 10–20 मिनट पैदल चलें। दोपहर से पहले · 40–60 मिनट। प्रवेश से पहले पूछें कि गांधीजी पर कौन सी प्रदर्शनियाँ खुली हैं।'),
+ t('Walk 5–15 min to an open gate. Before lunch · 20–30 min. Look back towards the museum from the edge of the field.','खुले फाटक तक 5–15 मिनट पैदल। खाने से पहले · 20–30 मिनट। मैदान के किनारे से संग्रहालय की दिशा में देखें।')],
+ t('Confirm museum hours before leaving. On rally days skip the field and arrange pickup on the museum side.','निकलने से पहले संग्रहालय का समय पूछें। रैली हो तो मैदान छोड़ें और संग्रहालय की तरफ़ ही गाड़ी बुलाएँ।')],
+ ['#276441',t('Green Patna','हरा पटना'),t('5–7 h · A west-to-centre day for plant and wildlife enthusiasts.','5–7 घंटे · पेड़-पौधों और वन्यजीवों में रुचि हो तो पश्चिम से शहर के बीच तक जाएँ।'),[3,4,5],[
+ t('Start at Gate 1 in the morning · 90–120 min. Buy zoo admission and choose one short loop through the botanical and animal sections.','सुबह गेट 1 से शुरू करें · 90–120 मिनट। टिकट लेकर वनस्पति और वन्यजीव हिस्सों का छोटा चक्कर चुनें।'),
+ t('Auto 15–30 min. Before lunch · 40–60 min. Check the gate fee and follow the path beside the lake.','ऑटो से 15–30 मिनट। भोजन से पहले · 40–60 मिनट। प्रवेश शुल्क पूछकर झील के पास के रास्ते पर चलें।'),
+ t('Cab 20–40 min after lunch · 30–45 min. Check park entry separately from any indoor ticket. Finish near Patna Junction.','भोजन के बाद टैक्सी से 20–40 मिनट · 30–45 मिनट। पार्क और अंदर की प्रदर्शनी के टिकट अलग से जाँचें। पटना जंक्शन के पास यात्रा समाप्त करें।')],
+ t('The zoo closes on Mondays. Check last admission first. In strong heat leave after the zoo and rest indoors.','सोमवार को चिड़ियाघर बंद रहता है। अंतिम प्रवेश का समय पहले देखें। तेज़ गर्मी में चिड़ियाघर के बाद किसी ठंडी इमारत में आराम करें।')],
+ ['#155b89',t('East along the Ganga','गंगा किनारे पूर्व की ओर'),t('3–5 h · For photographers. Inland Patna looks to the river for its horizon.','3–5 घंटे · तस्वीरों के लिए। समुद्र से दूर बसे पटना में गंगा किनारे खुला क्षितिज मिलता है।'),[0,6,7],[
+ t('Afternoon · 60–90 min. Read the entrance notice and photograph the silhouette from permitted ground.','दोपहर · 60–90 मिनट। प्रवेश की सूचना पढ़ें और अनुमति वाली जगह से गोलघर की आकृति की तस्वीर लें।'),
+ t('Auto 10–20 min to the complex entrance. Late afternoon · 20–30 min. Ask security about access to the arch.','परिसर के प्रवेश तक ऑटो से 10–20 मिनट। दोपहर ढलने पर · 20–30 मिनट। तोरण तक जाने की अनुमति सुरक्षाकर्मी से पूछें।'),
+ t('Allow 25–50 min by auto via Science College, including the final walk. In daylight · 30–45 min. Respect barricades and stay on dry upper paving.','साइंस कॉलेज होकर ऑटो और आखिरी पैदल हिस्से के लिए 25–50 मिनट रखें। दिन के उजाले में · 30–45 मिनट। बैरिकेड मानें और ऊपर सूखी जगह पर रहें।')],
+ t('Arrange a return pickup near the main road. No boat is needed. In high water swap the ghat for the science centre after checking entry.','वापसी की गाड़ी मुख्य सड़क पर तय करें। नाव की ज़रूरत नहीं है। जलस्तर बढ़ा हो तो प्रवेश जाँचकर घाट की जगह विज्ञान केंद्र जाएँ।')],
+ ['#724579',t('Science with children','बच्चों के साथ विज्ञान'),t('3½–5 h · Short hops around the west side of the Maidan.','साढ़े तीन से पाँच घंटे · मैदान की पश्चिमी तरफ़ छोटे सफ़र।'),[0,8,2],[start,
+ t('Auto 10–20 min. Late morning · 60–90 min. Ask at the counter about separate show tickets before choosing a gallery.','ऑटो से 10–20 मिनट। दोपहर से पहले · 60–90 मिनट। दीर्घा चुनने से पहले काउंटर पर अलग शो टिकट के बारे में पूछें।'),
+ t('After lunch walk 5–15 min to the nearest open gate · 20–30 min. Rest near the exit, skipping restricted event areas.','खाने के बाद निकटतम खुले फाटक तक 5–15 मिनट पैदल · 20–30 मिनट। आयोजन वाले बंद हिस्से छोड़कर निकास के पास आराम करें।')],
+ t('Check show times before promising one to children. If the crossing is busy, end at the centre and call a cab.','बच्चों से वादा करने से पहले शो का समय पूछें। सड़क पार करना मुश्किल हो तो केंद्र पर ही टैक्सी बुला लें।')],
+ ['#795711',t('Out west to Maner','पश्चिम में मनेर की सैर'),t('5–7 h · A small-town excursion for architecture lovers, returning to Patna.','5–7 घंटे · स्थापत्य प्रेमियों के लिए छोटे कस्बे की सैर और पटना वापसी।'),[0,9,10],[start,
+ t('Cab west 60–100 min. Late morning · 25–40 min. Ask the caretaker where visitors may stand at Yahya Maneri’s shrine.','पश्चिम की ओर टैक्सी से 60–100 मिनट। दोपहर से पहले · 25–40 मिनट। याह्या मनेरी की दरगाह पर खादिम से पूछें कि कहाँ रुक सकते हैं।'),
+ t('Allow 10–25 min for local directions and walking or an auto. Before lunch · 30–45 min. At Shah Daulat’s tomb ask before entering or photographing the stonework.','रास्ता पूछने और पैदल या ऑटो से जाने को 10–25 मिनट दें। भोजन से पहले · 30–45 मिनट। शाह दौलत के मकबरे में जाने या पत्थर की कारीगरी की तस्वीर लेने से पहले अनुमति लें।')],
+ t('Agree a return fare including waiting time before departure. Leave 60–100 min back to Patna after lunch, more during Urs.','निकलने से पहले इंतज़ार सहित आने-जाने का किराया तय करें। खाने के बाद पटना वापसी के लिए 60–100 मिनट रखें और उर्स में अधिक समय दें।')]
+];
+---
+<section class="atlas">
+ <h2>{t('Choose one route','एक रास्ता चुनें')}</h2>
+ <p>{t('Numbers match the stops below. Travel times are planning allowances including waits. Check traffic and opening times on the day.','अंक नीचे के पड़ावों से मिलाएँ। सफ़र के अनुमान में इंतज़ार शामिल है। उसी दिन यातायात और खुलने का समय जाँचें।')}</p>
+ <figure>
+ <svg viewBox="0 0 276 212" width="276" height="212" role="img" aria-label={t('Ganga to the north, Maner to the west, zoo southwest and Gandhi Ghat east.','उत्तर में गंगा, पश्चिम में मनेर, दक्षिण-पश्चिम में चिड़ियाघर और पूर्व में गांधी घाट।')}>
+ <path d="M0 19 Q82 40 149 18 T276 11" fill="none" stroke="#acd8df" stroke-width="20"/>
+ <text x="96" y="29">{t('Ganga','गंगा')}</text><text x="15" y="104">{t('↑ N','↑ उत्तर')}</text>
+ {routes.map(([color,,,ids])=><polyline points={ids.map(i=>nodes[i].slice(2).join(',')).join(' ')} stroke={color} stroke-dasharray="6 3" stroke-width="3" fill="none"/>)}
+ {nodes.map(([,,x,y],i)=><g><circle cx={x} cy={y} r="13" stroke="#453926" fill="white"/><text x={x} y={y+5} text-anchor="middle">{i+1}</text></g>)}
+ </svg>
+ <figcaption>{t('Sketch only · Maner enlarged · north up','सांकेतिक चित्र · मनेर बड़ा दिखाया है · उत्तर ऊपर')}</figcaption>
+ </figure>
+ <nav aria-label={t('Routes','रास्ते')}>{routes.map(([color,name,,ids],i)=><a href={'#trail-'+i} style={{borderLeft:'6px solid '+color}}>{name} · {ids.map(j=>j+1).join(' → ')}</a>)}</nav>
+ {routes.map(([color,name,lead,ids,steps,tip],i)=><section id={'trail-'+i}>
+ <h3 style={{color}}>{name}</h3><p>{lead}</p>
+ <ol>{ids.map((id,j)=><li><a href={urlFor(locale,id?'nearby/'+nodes[id][0]:'')}>{id+1} · {nodes[id][1]}</a> {steps[j]}</li>)}</ol>
+ <p class="note">{tip}</p></section>)}
+ <h3>{t('Before you set out','निकलने से पहले')}</h3>
+ <p>{t('Try October to March for outdoor walks. Wait for fog to clear before the Maner drive. Save offline maps, tickets, insurance and copies of your passport and visa if applicable. Carry a charged phone, local data and an adapter that fits your accommodation.','पैदल घूमने के लिए अक्टूबर से मार्च चुनें। मनेर जाने से पहले कोहरा छँटने दें। ऑफलाइन नक्शे, टिकट, बीमा और पासपोर्ट व लागू वीज़ा की प्रतियाँ रखें। फ़ोन चार्ज करें और स्थानीय डेटा व ठहरने की जगह के अनुकूल अडैप्टर रखें।')}</p>
+ <p>{t('Keep small rupee notes for autos and check card acceptance before paying. Tips are optional. Cover shoulders and knees at shrines, follow shoe rules and keep valuables close in crowds. For emergencies in India call 112.','ऑटो के लिए छोटे नोट रखें और कार्ड चलने की पुष्टि पहले करें। बख्शीश वैकल्पिक है। दरगाह पर कंधे और घुटने ढकें और जूतों के निर्देश मानें। भीड़ में सामान पास रखें। भारत में आपात स्थिति में 112 मिलाएँ।')}</p>
+ <p><a href="https://tourism.bihar.gov.in/en/destinations/patna/gandhi-ghat">{t('Gandhi Ghat directions','गांधी घाट का रास्ता')}</a> · <a href="https://112.gov.in/">{t('Emergency help','आपात सहायता')}</a></p>
+</section>
+<style>
+.atlas{font-size:1.125rem;line-height:1.65;overflow-wrap:anywhere}
+.atlas :is(h2,h3){font-weight:850;line-height:1.35;margin:2rem 0 .75rem;font-size:1.55rem}
+.atlas :is(li,p,figure){margin:1rem 0}
+.atlas figure{background:#f2ebdf;text-align:center;padding:1rem 0;border-radius:1rem}
+svg{width:100%;max-width:440px;height:auto;margin:auto;font:700 16px system-ui}
+.atlas nav{display:grid;gap:.6rem}
+.atlas nav a{display:flex;align-items:center;min-height:50px;padding:.65rem;background:white;color:#352919;font-weight:700}
+.atlas :is(li,p) a{text-decoration:underline;font-weight:700}
+.atlas a:focus-visible{outline:3px solid #155b89;outline-offset:3px}
+.atlas section{scroll-margin-top:7rem}
+@media(max-width:600px){
+.atlas ~ :global(div .data-table){min-width:0;table-layout:fixed;overflow-wrap:anywhere}
+.atlas ~ :global(div .data-table :is(th,td)){padding:.5rem .35rem}
+}
+</style>

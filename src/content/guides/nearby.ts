@@ -1451,3 +1451,43 @@ export const nearby: GuideEntry[] = [
     related: ['food/nearby', 'food/quick-bites', 'nearby/gandhi-maidan', 'food/family-lunch']
   }
 ];
+
+// These stops use their own location links instead of the Golghar map block.
+const maner = 'https://tourism.bihar.gov.in/en/destinations/patna/maner-sharif';
+const excursions = [
+  ['patna-zoo','Patna Zoo','पटना चिड़ियाघर','https://patnazoo.bihar.gov.in/visit/tickets',
+   'Start at Gate 1 of Sanjay Gandhi Biological Park in western Patna. Set aside 90–120 minutes for a morning loop before travelling east to Eco Park.',
+   'पश्चिमी पटना में संजय गांधी जैविक उद्यान के गेट 1 से शुरू करें। सुबह 90–120 मिनट का चक्कर लगाकर पूर्व की ओर इको पार्क जाएँ।',
+   'Check the zoo ticket page for last entry and the Monday closure. Choose a botanical stretch and one animal section using the entrance map. Stay on paths and never feed the animals.',
+   'अंतिम प्रवेश और सोमवार की बंदी के लिए टिकट पृष्ठ देखें। प्रवेश के नक्शे पर पेड़ों वाला रास्ता और एक वन्यजीव खंड चुनें। रास्ते पर रहें और जानवरों को कुछ न खिलाएँ।'],
+  ['eco-park','Eco Park, Rajdhani Vatika','इको पार्क, राजधानी वाटिका','https://tourism.bihar.gov.in/content/dam/bihar-tourism/e_brochures/ready-reckoner-22.pdf#page=70',
+   'Ask for Rajdhani Vatika in Patna when leaving the zoo. Allow 15–30 minutes by auto and agree on a gate for pickup before starting the lake walk.',
+   'चिड़ियाघर से निकलते समय पटना की राजधानी वाटिका कहें। ऑटो से 15–30 मिनट रखें और झील किनारे चलने से पहले वापसी का फाटक तय करें।',
+   'Use the first 20 minutes for a shaded path. Turn back for the same entrance if children tire. Check admission on arrival and ask separately about any activity fee before joining a queue.',
+   'पहले 20 मिनट छायादार रास्ते पर चलें। बच्चे थकें तो उसी प्रवेश की ओर लौटें। मौके पर प्रवेश शुल्क देखें और किसी गतिविधि की कतार में लगने से पहले उसका अलग शुल्क पूछें।'],
+  ['bari-dargah','Bari Dargah, Maner Sharif','बड़ी दरगाह, मनेर शरीफ़',maner,
+   'For the shrine of Makhdoom Yahya Maneri, specify Bari Dargah when booking a return car west from Patna. Budget 60–100 minutes each way, with extra time for festival crowds.',
+   'मखदूम याह्या मनेरी की दरगाह के लिए पटना से पश्चिम जाते समय गाड़ी वाले को बड़ी दरगाह कहें। दोनों तरफ़ अलग-अलग 60–100 मिनट रखें। मेले में अधिक समय दें।',
+   'Allow 25–40 minutes before lunch. Ask the caretaker where to leave shoes and whether visitors may enter. If prayers are underway, wait outside the passage and agree a meeting place with your driver.',
+   'भोजन से पहले 25–40 मिनट रखें। खादिम से जूते रखने की जगह और प्रवेश की अनुमति पूछें। नमाज़ हो तो रास्ते से हटकर बाहर प्रतीक्षा करें और चालक से मिलने की जगह तय करें।'],
+  ['chhoti-dargah','Chhoti Dargah, Maner Sharif','छोटी दरगाह, मनेर शरीफ़',maner,
+   'Ask for Makhdoom Shah Daulat’s tomb in Maner. From Bari Dargah allow 10–25 minutes to check the open approach and walk or take a local auto.',
+   'मनेर में मखदूम शाह दौलत का मकबरा पूछें। बड़ी दरगाह से खुला रास्ता पता करने और पैदल या स्थानीय ऑटो से जाने के लिए 10–25 मिनट रखें।',
+   'Spend 30–45 minutes looking at the dome and lettering from permitted areas. Ask about photography and keep worshippers out of the frame. Leave time for lunch before returning east to Patna.',
+   'अनुमति वाले हिस्से से गुंबद और लिखावट देखने को 30–45 मिनट दें। तस्वीर लेने की अनुमति पूछें और इबादत करते लोगों को फ़्रेम से बाहर रखें। पूर्व दिशा में पटना लौटने से पहले भोजन का समय रखें।']
+];
+for (const [slug,en,hi,url,introEn,introHi,detailEn,detailHi] of excursions) {
+  nearby.push({
+    group:'nearby', path:'nearby/'+slug, priority:3,
+    title:{en:en+' | Visiting from Patna’s Golghar',hi:hi+' | पटना के गोलघर से यात्रा'},
+    h1:{en,hi}, intro:{en:introEn,hi:introHi},
+    description:{en:'Plan a visit to '+en+' with directions, time to allow and entry tips for a Patna day trip.',hi:hi+' की यात्रा का रास्ता, समय और प्रवेश के सुझाव देखें और पटना से अपनी सैर की योजना बनाएँ।'},
+    blocks:{
+      en:[{t:'h2',text:'At '+en},{t:'p',text:detailEn},{t:'links',items:[{path:'itineraries',label:'Compare the five Patna routes'}]}],
+      hi:[{t:'h2',text:hi+' में क्या करें'},{t:'p',text:detailHi},{t:'links',items:[{path:'itineraries',label:'पटना के पाँच रास्ते देखें'}]}]
+    },
+    sources:[{url,label:{en:en+' · '+(slug==='patna-zoo'?'Zoo tickets':'Bihar Tourism'),hi:hi+' · '+(slug==='patna-zoo'?'चिड़ियाघर टिकट':'बिहार पर्यटन')}},
+      {url:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(en+', Patna, Bihar, India'), label:{en:'Find '+en+' on Google Maps',hi:hi+' गूगल मैप्स पर खोजें'}}],
+    related:['itineraries','visit/best-season','visit/accessibility']
+  });
+}

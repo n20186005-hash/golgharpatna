@@ -250,8 +250,8 @@ const HUB_CONTENT: Partial<Record<GroupId, HubContent>> = {
   },
   itineraries: {
     meta: {
-      hi: 'गोलघर के लिए समय के हिसाब से बनी योजनाएँ — 90 मिनट, आधा दिन, पूरा दिन, परिवार, बारिश और कम चलने वाले यात्रियों के लिए अलग-अलग क्रम।',
-      en: 'Golghar plans built around the time you have — 90 minutes, a half day, a full day, and separate orders for families, wet weather and travellers who cannot walk far.'
+      hi: 'पटना के नक्शे पर पाँच रास्ते चुनें। गोलघर, गंगा घाट और मनेर के लिए सफ़र का समय, प्रवेश और परिवार के साथ घूमने के सुझाव देखें।',
+      en: 'Choose a Patna route on the map. Compare Golghar, parks, the Ganga, family stops and Maner by travel time, entry and return plans.'
     },
     table: {
       hi: {
@@ -278,6 +278,10 @@ const HUB_CONTENT: Partial<Record<GroupId, HubContent>> = {
     faq: {
       hi: [
         {
+          q: 'क्या बिना कार के गांधी घाट जा सकते हैं?',
+          a: 'हाँ। गांधी मैदान से पटना सिटी की ओर साझा ऑटो लें। साइंस कॉलेज के बाद उतरने की जगह चालक से पहले तय करें और घाट तक पैदल जाएँ।'
+        },
+        {
           q: 'गोलघर के लिए कितना समय चाहिए?',
           a: 'अकेले गोलघर देखने में लगभग 60–90 मिनट लगते हैं; आसपास के स्थल जोड़ने पर यह आधा दिन या पूरा दिन बन जाता है।'
         },
@@ -291,6 +295,10 @@ const HUB_CONTENT: Partial<Record<GroupId, HubContent>> = {
         }
       ],
       en: [
+        {
+          q: 'Can I reach Gandhi Ghat without a car?',
+          a: 'Yes. Take a shared auto from Gandhi Maidan towards Patna City. Agree on a stop just past Science College with the driver and walk to the ghat.'
+        },
         {
           q: 'How much time does Golghar need?',
           a: 'Golghar alone takes roughly 60 to 90 minutes; adding nearby places turns it into a half day or a full day.'
@@ -317,7 +325,7 @@ const otherLinks = (id: GroupId, locale: Locale): { label: string; path: string 
 
 const blocksFor = (id: GroupId, locale: Locale): Block[] => {
   const content = HUB_CONTENT[id];
-  const blocks: Block[] = [];
+  const blocks: Block[] = id === 'itineraries' ? [{ t: 'patnaRoutes' }] : [];
 
   if (content) {
     blocks.push({ t: 'h2', text: overviewHeading[locale] });
@@ -346,10 +354,10 @@ export const hubEntries = (): GuideEntry[] =>
       path: group.id,
       group: group.id,
       priority: 1 as const,
-      title: group.title,
+      title: group.id === 'itineraries' ? { en:'Patna Travel Map | Five Itineraries from Golghar to Maner', hi:'पटना यात्रा नक्शा | गोलघर से मनेर तक पाँच रास्ते' } : group.title,
       description: content ? content.meta : group.intro,
-      h1: group.title,
-      intro: group.intro,
+      h1: group.id === 'itineraries' ? { en:'Patna in five routes, from Golghar to Maner', hi:'गोलघर से मनेर तक पटना के पाँच रास्ते' } : group.title,
+      intro: group.id === 'itineraries' ? { en:'With a morning near Golghar, walk through history or take children to the science centre. Give the parks a cooler day, the Ganga a clear afternoon and Maner a return car. Use the map to avoid crossing town twice.', hi:'गोलघर के पास एक सुबह हो तो इतिहास की सैर करें या बच्चों को विज्ञान केंद्र ले जाएँ। पार्कों के लिए ठंडा दिन और गंगा के लिए साफ़ दोपहर चुनें। मनेर की वापसी तय रखें। नक्शे से शहर का दोहरा चक्कर बचाएँ।' } : group.intro,
       blocks: {
         hi: blocksFor(group.id, 'hi'),
         en: blocksFor(group.id, 'en')
